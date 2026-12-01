@@ -1,0 +1,21 @@
+# Mirrors release branches and tags to drupal.org with the shared workflow in
+# digitalutsc/reusable_workflows (gitlab-mirror.yml). The job fails if
+# drupal.org doesn't end up at the pushed commit. Needs the GITLAB_PASSWORD
+# repository secret (a drupal.org access token with write_repository).
+name: Mirror to drupal.org
+
+on:
+  push:
+    branches: [ '[0-9]+.x', '[0-9]+.[0-9]+.x', '[0-9]+.x-[0-9]+.x' ]
+    tags: [ '*' ]
+
+permissions:
+  contents: read
+
+jobs:
+  mirror:
+    uses: digitalutsc/reusable_workflows/.github/workflows/gitlab-mirror.yml@main
+    with:
+      drupal_project: archive_list_contents
+      gitlab_username: project_82535_bot
+    secrets: inherit
